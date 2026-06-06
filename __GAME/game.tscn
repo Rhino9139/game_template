@@ -1,28 +1,47 @@
 [gd_scene format=3 uid="uid://cpwc0pahmu2lw"]
 
 [ext_resource type="Script" uid="uid://4utau75kf3sj" path="res://__GAME/game.gd" id="1_2ilop"]
-[ext_resource type="Script" uid="uid://cawdug2ywcffg" path="res://_SYSTEMS/world_system.gd" id="2_4elfq"]
+[ext_resource type="Script" uid="uid://cawdug2ywcffg" path="res://_SYSTEMS/level_system.gd" id="2_4elfq"]
 [ext_resource type="Script" uid="uid://dusgpr8r80s78" path="res://abstract_classes/global/system.gd" id="2_08wj8"]
 [ext_resource type="Script" uid="uid://crcelr7naukm4" path="res://_SYSTEMS/hud_system.gd" id="2_walkk"]
 [ext_resource type="Script" uid="uid://da1hpsxfnt1yg" path="res://_SYSTEMS/menu_system.gd" id="3_jd8g8"]
-[ext_resource type="Script" uid="uid://d3sktskjb554d" path="res://_SYSTEMS/spawnable_system.gd" id="3_ptnr8"]
-[ext_resource type="Script" uid="uid://buu45hved20q8" path="res://_SYSTEMS/unit_system.gd" id="3_rejnc"]
+[ext_resource type="Script" uid="uid://d3sktskjb554d" path="res://_SYSTEMS/entity_system.gd" id="3_ptnr8"]
 [ext_resource type="Script" uid="uid://n5ouxeqfccbf" path="res://_LOGIC/logic.gd" id="8_nio1a"]
 [ext_resource type="Script" uid="uid://c30njq2xipsg7" path="res://_LOGIC/__devoloper.gd" id="10_gdj81"]
-[ext_resource type="Script" uid="uid://c6egol0x1jovv" path="res://abstract_classes/global/library.gd" id="10_pybne"]
+
+[sub_resource type="GDScript" id="GDScript_08wj8"]
+script/source = "class_name Library
+extends Node
+
+
+#region HUD
+const MAIN_HUD: String = \"uid://dbr2bbcir5wm3\"
+#endregion
+
+#region Menu
+const MAIN_MENU: String = \"uid://csfbqq5q2k233\"
+#endregion
+
+#region Spawnable
+const DUMMY: String = \"uid://cbybt0wqyw6xe\"
+const SPHERE_PROJECTILE: String = \"uid://dkrlq184tc86v\"
+#endregion
+
+#region Unit
+const CHARACTER: String = \"uid://dyd2a5m0ql71m\"
+#endregion
+
+#region World
+const LEVEL_0: String = \"uid://cadk6ard0gt6q\"
+const SECTOR_1: String = \"uid://cotvempp6bces\"
+#endregion
+"
 
 [node name="Game" type="Node" unique_id=510145344]
 script = ExtResource("1_2ilop")
 
-[node name="GUI" type="Control" parent="." unique_id=436569071]
+[node name="GUI" type="CanvasLayer" parent="." unique_id=769346475]
 unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
 
 [node name="2D" type="Node2D" parent="." unique_id=1268230401]
 unique_name_in_owner = true
@@ -35,29 +54,24 @@ process_mode = 4
 script = ExtResource("2_08wj8")
 metadata/_custom_type_script = "uid://dusgpr8r80s78"
 
+[node name="Entity" type="Node" parent="System" unique_id=692537742]
+script = ExtResource("3_ptnr8")
+metadata/_custom_type_script = "uid://d3sktskjb554d"
+
 [node name="HUD" type="Node" parent="System" unique_id=611021442]
 process_mode = 4
 script = ExtResource("2_walkk")
 metadata/_custom_type_script = "uid://crcelr7naukm4"
 
-[node name="Menu" type="Node" parent="System" unique_id=1909258719]
-process_mode = 4
-script = ExtResource("3_jd8g8")
-metadata/_custom_type_script = "uid://da1hpsxfnt1yg"
-
-[node name="Spawnable" type="Node" parent="System" unique_id=692537742]
-script = ExtResource("3_ptnr8")
-metadata/_custom_type_script = "uid://d3sktskjb554d"
-
-[node name="Unit" type="Node" parent="System" unique_id=2113398708]
-process_mode = 4
-script = ExtResource("3_rejnc")
-metadata/_custom_type_script = "uid://buu45hved20q8"
-
 [node name="Level" type="Node" parent="System" unique_id=819818766]
 process_mode = 4
 script = ExtResource("2_4elfq")
 metadata/_custom_type_script = "uid://cawdug2ywcffg"
+
+[node name="Menu" type="Node" parent="System" unique_id=1909258719]
+process_mode = 4
+script = ExtResource("3_jd8g8")
+metadata/_custom_type_script = "uid://da1hpsxfnt1yg"
 
 [node name="Logic" type="Node" parent="." unique_id=557742448]
 script = ExtResource("8_nio1a")
@@ -70,5 +84,5 @@ metadata/_custom_type_script = "uid://c30njq2xipsg7"
 
 [node name="Library" type="Node" parent="Logic" unique_id=1900288634]
 process_mode = 4
-script = ExtResource("10_pybne")
+script = SubResource("GDScript_08wj8")
 metadata/_custom_type_script = "uid://c6egol0x1jovv"

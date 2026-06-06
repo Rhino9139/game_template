@@ -1,20 +1,15 @@
 class_name MenuSystem
 extends System
 
-var current_menu: Control
+static var CURRENT_MENU: Control
 
 
-func _init() -> void:
-	MENU = self
+static func CHANGE_MENU(path: String) -> void:
+	CLEAR_MENU()
+	CURRENT_MENU = load(path).instantiate()
+	MASTER_GUI.add_child(CURRENT_MENU)
 
 
-func change_menu(path: String) -> void:
-	if current_menu:
-		current_menu.queue_free()
-	current_menu = load(path).instantiate()
-	MASTER_GUI.add_child(current_menu)
-
-
-func clear_menu() -> void:
-	if current_menu:
-		current_menu.queue_free()
+static func CLEAR_MENU() -> void:
+	if CURRENT_MENU:
+		CURRENT_MENU.queue_free()

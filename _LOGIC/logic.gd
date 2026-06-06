@@ -9,18 +9,11 @@ static func CLOSE_GAME() -> void:
 
 
 static func OPEN_GAME() -> void:
-	#System.MENU.change_menu(Library.MAIN_MENU)
-	LevelSystem.ADD_SECTOR(Library.SECTOR_1)
-	UnitSystem.SPAWN_UNIT(Library.CHARACTER, Vector3(0, 1, 0))
-	HUDSystem.ADD_HUD(Library.MAIN_HUD)
-	System.MENU.clear_menu()
+	pass
 
 
 static func SINGLEPLAYER_PRESSED() -> void:
-	LevelSystem.ADD_SECTOR(Library.SECTOR_1)
-	UnitSystem.SPAWN_UNIT(Library.CHARACTER, Vector3(0, 1, 0))
-	HUDSystem.ADD_HUD(Library.MAIN_HUD)
-	System.MENU.clear_menu()
+	pass
 
 
 func _init() -> void:
