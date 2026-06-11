@@ -85,4 +85,3 @@ metadata/_custom_type_script = "uid://c30njq2xipsg7"
 [node name="Library" type="Node" parent="Logic" unique_id=1900288634]
 process_mode = 4
 script = SubResource("GDScript_08wj8")
-metadata/_custom_type_script = "uid://c6egol0x1jovv"
