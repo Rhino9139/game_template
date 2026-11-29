@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dv2aw0gg5ttnp"]
+[gd_scene format=3 uid="uid://d2pttchmj3n7q"]
 
 [ext_resource type="Script" uid="uid://cgwp4rl1udqbb" path="res://addons/script-ide/quickopen/quick_open_popup.gd" id="1_6d8qa"]
 

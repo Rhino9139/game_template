@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://diwgo6iuwjc37"]
+
+[ext_resource type="PackedScene" uid="uid://0fd0a1e2cffq" path="res://modules/player/player_2d/player_2d.tscn" id="1_pjmso"]
+
+[sub_resource type="Gradient" id="Gradient_8xwqw"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6rw38"]
+gradient = SubResource("Gradient_8xwqw")
+
+[node name="TestScene" type="Node2D" unique_id=2010588757]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2092418975]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1435106590]
+position = Vector2(562.99994, 672)
+scale = Vector2(18.65625, 1)
+texture = SubResource("GradientTexture2D_6rw38")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1256053591]
+position = Vector2(562.99994, 672)
+scale = Vector2(18.65625, 1)
+polygon = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+
+[node name="Player2D" parent="." unique_id=571424328 instance=ExtResource("1_pjmso")]
+position = Vector2(586, 403)

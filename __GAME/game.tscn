@@ -2,40 +2,11 @@
 
 [ext_resource type="Script" uid="uid://4utau75kf3sj" path="res://__GAME/game.gd" id="1_2ilop"]
 [ext_resource type="Script" uid="uid://cawdug2ywcffg" path="res://_SYSTEMS/level_system.gd" id="2_4elfq"]
-[ext_resource type="Script" uid="uid://dusgpr8r80s78" path="res://abstract_classes/global/system.gd" id="2_08wj8"]
+[ext_resource type="Script" uid="uid://dusgpr8r80s78" path="res://__GAME/global/system.gd" id="2_08wj8"]
 [ext_resource type="Script" uid="uid://crcelr7naukm4" path="res://_SYSTEMS/hud_system.gd" id="2_walkk"]
 [ext_resource type="Script" uid="uid://da1hpsxfnt1yg" path="res://_SYSTEMS/menu_system.gd" id="3_jd8g8"]
 [ext_resource type="Script" uid="uid://d3sktskjb554d" path="res://_SYSTEMS/entity_system.gd" id="3_ptnr8"]
 [ext_resource type="Script" uid="uid://n5ouxeqfccbf" path="res://_LOGIC/logic.gd" id="8_nio1a"]
-[ext_resource type="Script" uid="uid://c30njq2xipsg7" path="res://_LOGIC/__devoloper.gd" id="10_gdj81"]
-
-[sub_resource type="GDScript" id="GDScript_08wj8"]
-script/source = "class_name Library
-extends Node
-
-
-#region HUD
-const MAIN_HUD: String = \"uid://dbr2bbcir5wm3\"
-#endregion
-
-#region Menu
-const MAIN_MENU: String = \"uid://csfbqq5q2k233\"
-#endregion
-
-#region Spawnable
-const DUMMY: String = \"uid://cbybt0wqyw6xe\"
-const SPHERE_PROJECTILE: String = \"uid://dkrlq184tc86v\"
-#endregion
-
-#region Unit
-const CHARACTER: String = \"uid://dyd2a5m0ql71m\"
-#endregion
-
-#region World
-const LEVEL_0: String = \"uid://cadk6ard0gt6q\"
-const SECTOR_1: String = \"uid://cotvempp6bces\"
-#endregion
-"
 
 [node name="Game" type="Node" unique_id=510145344]
 script = ExtResource("1_2ilop")
@@ -76,12 +47,3 @@ metadata/_custom_type_script = "uid://da1hpsxfnt1yg"
 [node name="Logic" type="Node" parent="." unique_id=557742448]
 script = ExtResource("8_nio1a")
 metadata/_custom_type_script = "uid://n5ouxeqfccbf"
-
-[node name="Developer" type="Node" parent="Logic" unique_id=1873232998]
-process_mode = 3
-script = ExtResource("10_gdj81")
-metadata/_custom_type_script = "uid://c30njq2xipsg7"
-
-[node name="Library" type="Node" parent="Logic" unique_id=1900288634]
-process_mode = 4
-script = SubResource("GDScript_08wj8")

@@ -1,8 +1,6 @@
 class_name Game
 extends Node
 
-static var GAMER_TAG: String
-
 
 func _ready() -> void:
 	configure_settings()

@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://0fd0a1e2cffq"]
+
+[ext_resource type="Script" uid="uid://4lgkjwmprvl3" path="res://modules/player/player_2d/player_2d.gd" id="1_fh31j"]
+[ext_resource type="Script" uid="uid://dkxp5tuesiha6" path="res://modules/player/player_2d/state_machine/playerstatemachine2d.gd" id="3_6xjrd"]
+[ext_resource type="Script" uid="uid://buua86nqpke7y" path="res://modules/player/player_2d/states/run.gd" id="4_k8qbr"]
+[ext_resource type="Script" uid="uid://ch1uqn65h0255" path="res://modules/player/player_2d/states/jump.gd" id="5_677dq"]
+[ext_resource type="Script" uid="uid://c385w5og2kxpi" path="res://modules/player/player_2d/states/slide.gd" id="6_shgjh"]
+[ext_resource type="PackedScene" uid="uid://locy0cpchfta" path="res://modules/player/rig_3d/rig_3d.tscn" id="7_qy1no"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ak1bo"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6rw38"]
+size = Vector2(28, 60)
+
+[node name="Player2D" type="CharacterBody2D" unique_id=571424328 node_paths=PackedStringArray("rig")]
+script = ExtResource("1_fh31j")
+rig = NodePath("SubViewport/Rig3D")
+
+[node name="MainSprite" type="Sprite2D" parent="." unique_id=1162737526]
+texture_filter = 1
+texture = SubResource("ViewportTexture_ak1bo")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1242030135]
+shape = SubResource("RectangleShape2D_6rw38")
+
+[node name="PlayerStateMachine2D" type="Node" parent="." unique_id=191528067 node_paths=PackedStringArray("base", "rig")]
+script = ExtResource("3_6xjrd")
+base = NodePath("..")
+rig = NodePath("../SubViewport/Rig3D")
+
+[node name="Run" type="Node" parent="PlayerStateMachine2D" unique_id=418646323]
+script = ExtResource("4_k8qbr")
+metadata/_custom_type_script = "uid://brvax62uulys"
+
+[node name="Jump" type="Node" parent="PlayerStateMachine2D" unique_id=66672183]
+script = ExtResource("5_677dq")
+metadata/_custom_type_script = "uid://brvax62uulys"
+
+[node name="Slide" type="Node" parent="PlayerStateMachine2D" unique_id=639320582]
+script = ExtResource("6_shgjh")
+metadata/_custom_type_script = "uid://brvax62uulys"
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1599730455]
+transparent_bg = true
+size = Vector2i(64, 64)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=715495613]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.4430704, 0.88159084, 0)
+projection = 1
+size = 2.0
+
+[node name="Rig3D" parent="SubViewport" unique_id=1993545192 instance=ExtResource("7_qy1no")]
