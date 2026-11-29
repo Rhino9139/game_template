@@ -16,10 +16,10 @@ func handle_gravity(delta: float, ratio: float = 1.0) -> void:
 		velocity += get_gravity() * ratio * delta
 
 
-func get_move_input(delta: float) -> void:
+func get_move_input(delta: float, speed_mult: float = 1.0) -> void:
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	if input_dir.x:
-		velocity.x = input_dir.x * base_speed
+		velocity.x = input_dir.x * base_speed * speed_mult
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, base_speed * 6.0 * delta)
 
@@ -27,7 +27,3 @@ func get_move_input(delta: float) -> void:
 func perform_jump() -> void:
 	velocity.y = -jump_height
 	rig.request_jump()
-
-
-func handle_slide(current_boost: float, direction: float) -> void:
-	velocity.x = base_speed * direction * current_boost

@@ -19,6 +19,7 @@ rig = NodePath("SubViewport/Rig3D")
 
 [node name="MainSprite" type="Sprite2D" parent="." unique_id=1162737526]
 texture_filter = 1
+scale = Vector2(1.6, 1.6)
 texture = SubResource("ViewportTexture_ak1bo")
 metadata/_edit_lock_ = true
 
@@ -34,9 +35,15 @@ rig = NodePath("../SubViewport/Rig3D")
 script = ExtResource("4_k8qbr")
 metadata/_custom_type_script = "uid://brvax62uulys"
 
-[node name="Jump" type="Node" parent="PlayerStateMachine2D" unique_id=66672183]
+[node name="Jump" type="Node" parent="PlayerStateMachine2D" unique_id=66672183 node_paths=PackedStringArray("buffer")]
 script = ExtResource("5_677dq")
+buffer = NodePath("Buffer")
 metadata/_custom_type_script = "uid://brvax62uulys"
+
+[node name="Buffer" type="Timer" parent="PlayerStateMachine2D/Jump" unique_id=1857636904]
+process_mode = 1
+wait_time = 0.25
+one_shot = true
 
 [node name="Slide" type="Node" parent="PlayerStateMachine2D" unique_id=639320582]
 script = ExtResource("6_shgjh")
@@ -44,7 +51,7 @@ metadata/_custom_type_script = "uid://brvax62uulys"
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1599730455]
 transparent_bg = true
-size = Vector2i(64, 64)
+size = Vector2i(40, 40)
 
 [node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=715495613]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.4430704, 0.88159084, 0)
@@ -52,3 +59,5 @@ projection = 1
 size = 2.0
 
 [node name="Rig3D" parent="SubViewport" unique_id=1993545192 instance=ExtResource("7_qy1no")]
+
+[connection signal="timeout" from="PlayerStateMachine2D/Jump/Buffer" to="PlayerStateMachine2D/Jump" method="_on_buffer_timeout"]

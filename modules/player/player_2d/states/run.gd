@@ -7,7 +7,7 @@ func enter(_args: Array = []) -> void:
 
 func process_input(event: InputEvent) -> void:
 	if event.is_action_pressed("jump"):
-		change_state.call("Jump")
+		change_state.call("Jump", [1.0])
 	elif event.is_action_pressed("slide"):
 		change_state.call("Slide")
 
